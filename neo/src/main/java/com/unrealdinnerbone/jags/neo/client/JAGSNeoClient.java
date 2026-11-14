@@ -17,10 +17,10 @@ public class JAGSNeoClient {
     @SubscribeEvent
     public static void onRegisterBlockColors(RegisterColorHandlersEvent.BlockTintSources event) {
         JAGSRegistry.FAKE_GRASS_BLOCKS.forEach((type, entry) -> {
-            event.register(List.of(new GrassTintSource(type.getHex())), entry.get());
+            event.register(List.of(new GrassTintSource(type.getHex())), entry.getEntry().get());
         });
 
-        event.register(List.of(BlockTintSources.grassBlock()), JAGSRegistry.FAKE_GRASS_BLOCK.get());
+        event.register(List.of(BlockTintSources.grassBlock()), JAGSRegistry.FAKE_GRASS_BLOCK.getEntry().get());
 
     }
 

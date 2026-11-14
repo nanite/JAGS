@@ -11,8 +11,6 @@ jar {
     from project(":common").sourceSets.client.output
 }
 
-publishing.publications.mavenJava.from components.java
-
 sourceSets.main.resources { srcDir project(":common").file('src/generated/resources') }
 
 dependencies {

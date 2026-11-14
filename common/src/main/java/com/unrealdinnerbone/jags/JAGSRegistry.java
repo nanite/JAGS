@@ -47,16 +47,16 @@ public class JAGSRegistry implements IRegistry {
             FAKE_GRASS_BLOCKS.put(value, register);
         }
         for (FakeGrassType value : FakeGrassType.values()) {
-            RegistryEntry.ItemEntry<Item> item = ITEMS.register(value.name().toLowerCase() + "_fake_grass_block", (prop) -> new BlockItem(FAKE_GRASS_BLOCKS.get(value).get(), prop), properties -> properties);
+            RegistryEntry.ItemEntry<Item> item = ITEMS.register(value.name().toLowerCase() + "_fake_grass_block", (prop) -> new BlockItem(FAKE_GRASS_BLOCKS.get(value).getEntry().get(), prop), properties -> properties);
             FAKE_GRASS_BLOCK_ITEMS.put(value, item);
         }
     }
 
     @Override
     public void afterRegistered(ICreativeTabRegister creativeTabRegister) {
-        creativeTabRegister.addItemToCreativeTab(creativeTabRegister.tabs().toolsAndUtilities(), GRASS_SEED);
-        creativeTabRegister.addItemToCreativeTab(creativeTabRegister.tabs().buildingBlocks(), FAKE_GRASS_BLOCK_ITEM);
-        FAKE_GRASS_BLOCK_ITEMS.forEach((type, entry) -> creativeTabRegister.addItemToCreativeTab(creativeTabRegister.tabs().buildingBlocks(), entry));
+        creativeTabRegister.addItemToCreativeTab(creativeTabRegister.tabs().toolsAndUtilities(), () -> GRASS_SEED.getEntry().get());
+        creativeTabRegister.addItemToCreativeTab(creativeTabRegister.tabs().buildingBlocks(), () -> FAKE_GRASS_BLOCK_ITEM.getEntry().get());
+        FAKE_GRASS_BLOCK_ITEMS.forEach((type, entry) -> creativeTabRegister.addItemToCreativeTab(creativeTabRegister.tabs().buildingBlocks(), () -> entry.getEntry().get()));
     }
 
     @Override

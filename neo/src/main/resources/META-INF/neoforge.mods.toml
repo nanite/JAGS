@@ -5,7 +5,6 @@ license="All Rights Reserved unless stated otherwise. Distribution permission is
 modId="jags"
 version = "${mod_version}"
 displayName="Just Another Grass Seed"
-logoFile="assets/jags/logo.png"
 credits=""
 authors="UnRealDinnerbone"
 description="Adds a grass seed."
