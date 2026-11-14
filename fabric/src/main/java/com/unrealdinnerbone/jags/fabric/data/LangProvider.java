@@ -18,13 +18,13 @@ public class LangProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
-        translationBuilder.add(JAGSRegistry.GRASS_SEED.get(), "Grass Seed");
-        translationBuilder.add(JAGSRegistry.FAKE_GRASS_BLOCK_ITEM.get(), "Fake Grass Block");
+        translationBuilder.add(JAGSRegistry.GRASS_SEED.getEntry().get(), "Grass Seed");
+        translationBuilder.add(JAGSRegistry.FAKE_GRASS_BLOCK_ITEM.getEntry().get(), "Fake Grass Block");
         translationBuilder.add("advancements.jags.root.description", "Plant a grass seed");
         translationBuilder.add("advancements.jags.root.title", "Is this what outside looks like?");
 
         for (Map.Entry<JAGSRegistry.FakeGrassType, RegistryEntry.ItemEntry<Item>> value : JAGSRegistry.FAKE_GRASS_BLOCK_ITEMS.entrySet()) {
-            translationBuilder.add(value.getValue().get(), "Fake Grass Block (" + value.getKey().getCapName() + ")");
+            translationBuilder.add(value.getValue().getEntry().get(), "Fake Grass Block (" + value.getKey().getCapName() + ")");
         }
     }
 }

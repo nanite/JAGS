@@ -20,7 +20,7 @@ public class LootEvents {
             if(GRASS_BLOCKS.contains(key.identifier())) {
                 LootPool poolBuilder = LootPool.lootPool()
                         .when(LootItemRandomChanceCondition.randomChance(0.1f))
-                        .add(LootItem.lootTableItem(JAGSRegistry.GRASS_SEED.get()).build())
+                        .add(LootItem.lootTableItem(JAGSRegistry.GRASS_SEED.getEntry().get()).build())
                         .build();
                 tableBuilder.pool(poolBuilder);
             }

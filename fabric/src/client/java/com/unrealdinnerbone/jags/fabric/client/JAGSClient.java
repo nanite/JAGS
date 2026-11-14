@@ -14,10 +14,10 @@ public class JAGSClient implements ClientModInitializer {
     public void onInitializeClient() {
         JAGSRegistry.FAKE_GRASS_BLOCKS.forEach((type, entry) -> {
             System.out.println(type.getCapName() + " " + type.getHex());
-            BlockColorRegistry.register(Collections.singletonList(new GrassTintSource(type.getHex())), entry.get());
+            BlockColorRegistry.register(Collections.singletonList(new GrassTintSource(type.getHex())), entry.getEntry().get());
         });
 
-        BlockColorRegistry.register(Collections.singletonList(BlockTintSources.grass()), JAGSRegistry.FAKE_GRASS_BLOCK.get());
+        BlockColorRegistry.register(Collections.singletonList(BlockTintSources.grass()), JAGSRegistry.FAKE_GRASS_BLOCK.getEntry().get());
 
     }
 }

@@ -21,11 +21,11 @@ public class JAGSTags extends FabricTagsProvider.BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider wrapperLookup) {
         JAGSRegistry.FAKE_GRASS_BLOCKS.forEach((fakeGrassType, registryEntry) -> {
-            this.valueLookupBuilder(JAGSRegistry.FAKE_GRASS)
-                    .add(registryEntry.get());
+            this.builder(JAGSRegistry.FAKE_GRASS)
+                    .add(registryEntry.key());
         });
-        this.valueLookupBuilder(JAGSRegistry.FAKE_GRASS)
-                .add(JAGSRegistry.FAKE_GRASS_BLOCK.get());
+        this.builder(JAGSRegistry.FAKE_GRASS)
+                .add(JAGSRegistry.FAKE_GRASS_BLOCK.key());
         List<TagKey<Block>> tags = List.of(
                 BlockTags.SUPPORTS_BAMBOO,
                 BlockTags.MINEABLE_WITH_SHOVEL,
@@ -33,7 +33,7 @@ public class JAGSTags extends FabricTagsProvider.BlockTagsProvider {
                 BlockTags.SNIFFER_DIGGABLE_BLOCK
         );
         for (TagKey<Block> tag : tags) {
-            this.valueLookupBuilder(tag)
+            this.builder(tag)
                     .addTag(JAGSRegistry.FAKE_GRASS);
         }
     }

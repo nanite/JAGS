@@ -17,7 +17,7 @@ public class LootTableGen extends FabricBlockLootSubProvider {
     @Override
     public void generate() {
         JAGSRegistry.FAKE_GRASS_BLOCKS.forEach((fakeGrassType, registryEntry) -> {
-            add(registryEntry.get(), block -> createSingleItemTableWithSilkTouch(registryEntry.get(), Blocks.DIRT));
+            add(registryEntry.getEntry().get(), block -> createSingleItemTableWithSilkTouch(registryEntry.getEntry().get(), Blocks.DIRT));
         });
     }
 }
