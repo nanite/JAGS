@@ -4,20 +4,17 @@ import com.unrealdinnerbone.jags.block.FakeGrassBlock;
 import com.unrealdinnerbone.jags.item.GrassSeed;
 import com.unrealdinnerbone.trenzalore.api.platform.services.ICreativeTabRegister;
 import com.unrealdinnerbone.trenzalore.api.platform.services.IRegistry;
-import com.unrealdinnerbone.trenzalore.api.registry.AbstractRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.BlockRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.ItemRegistryObjects;
 import com.unrealdinnerbone.trenzalore.api.registry.Regeneration;
 import com.unrealdinnerbone.trenzalore.api.registry.RegistryEntry;
 import com.unrealdinnerbone.trenzalore.api.registry.RegistryObjects;
-import com.unrealdinnerbone.trenzalore.lib.CreativeTabs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 
 import java.util.Arrays;
@@ -35,7 +32,7 @@ public class JAGSRegistry implements IRegistry {
 
     public static final RegistryEntry.ItemEntry<GrassSeed> GRASS_SEED = ITEMS.register("grass_seed", GrassSeed::new, properties -> properties);
 
-    public static final RegistryEntry.BlockEntry<Block> FAKE_GRASS_BLOCK = BLOCKS.register("fake_grass_block", FakeGrassBlock::new, properties -> properties.mapColor(MapColor.GRASS).randomTicks().strength(0.6F).sound(SoundType.GRASS));
+    public static final RegistryEntry.BlockEntry<Block> FAKE_GRASS_BLOCK = BLOCKS.register("fake_grass_block", FakeGrassBlock::new, properties -> properties.mapColor(MapColor.GRASS).randomTicks().strength(0.6F).sound(BlockSoundSets.GRASS));
     public static final RegistryEntry.ItemEntry<BlockItem> FAKE_GRASS_BLOCK_ITEM = ITEMS.registerBlockItem("fake_grass_block", FAKE_GRASS_BLOCK, properties -> properties);
 
     public static final Map<FakeGrassType, RegistryEntry.BlockEntry<FakeGrassBlock>> FAKE_GRASS_BLOCKS = new HashMap<>();
@@ -43,7 +40,7 @@ public class JAGSRegistry implements IRegistry {
 
     static {
         for (FakeGrassType value : FakeGrassType.values()) {
-            RegistryEntry.BlockEntry<FakeGrassBlock> register = BLOCKS.register(value.name().toLowerCase() + "_fake_grass_block", FakeGrassBlock::new, properties -> properties.mapColor(MapColor.GRASS).randomTicks().strength(0.6F).sound(SoundType.GRASS));
+            RegistryEntry.BlockEntry<FakeGrassBlock> register = BLOCKS.register(value.name().toLowerCase() + "_fake_grass_block", FakeGrassBlock::new, properties -> properties.mapColor(MapColor.GRASS).randomTicks().strength(0.6F).sound(BlockSoundSets.GRASS));
             FAKE_GRASS_BLOCKS.put(value, register);
         }
         for (FakeGrassType value : FakeGrassType.values()) {
@@ -60,7 +57,7 @@ public class JAGSRegistry implements IRegistry {
     }
 
     @Override
-    public List<AbstractRegistryObjects<?>> getRegistryObjects() {
+    public List<RegistryObjects<?>> getRegistryObjects() {
         return Arrays.asList(BLOCKS, ITEMS);
     }
 
