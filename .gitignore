@@ -29,3 +29,5 @@ neo/runs/
 fabric/runs/
 
 common/src/generated/resources/.cache/
+
+.DS_Store

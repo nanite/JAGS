@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 
 import java.util.concurrent.CompletableFuture;
@@ -18,13 +19,13 @@ import java.util.concurrent.CompletableFuture;
 public class LootModifierGenerator extends GlobalLootModifierProvider {
 
     public LootModifierGenerator(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
-        super(packOutput, registries, JAGS.MOD_ID);
+        super(packOutput, registries);
     }
 
     @Override
     protected void start() {
         add("grass_seed", new AddItemModifier(
-                createChanceCondition(0.1f, IDUtils.id("minecraft", "blocks/short_grass")), new ItemStack(JAGSRegistry.GRASS_SEED.getEntry().get())));
+                createChanceCondition(0.1f, IDUtils.id("minecraft", "blocks/short_grass")), IGlobalLootModifier.DEFAULT_PRIORITY, new ItemStack(JAGSRegistry.GRASS_SEED.getEntry().get())));
     }
 
     public static LootItemCondition[] createChanceCondition(float chance, Identifier table) {
