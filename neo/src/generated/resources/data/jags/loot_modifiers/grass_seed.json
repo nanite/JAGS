@@ -1,17 +1,19 @@
 {
   "type": "trenzalore:add",
-  "conditions": [
-    {
-      "chance": 0.1,
-      "condition": "minecraft:random_chance"
-    },
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:blocks/grass"
-    }
-  ],
-  "table": {
-    "count": 1,
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "minecraft:random_chance",
+        "chance": 0.1
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:blocks/short_grass"
+      }
+    ]
+  },
+  "stack": {
     "id": "jags:grass_seed"
   }
 }

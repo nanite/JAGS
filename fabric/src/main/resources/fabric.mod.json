@@ -23,7 +23,7 @@
       "com.unrealdinnerbone.jags.fabric.JAGSFabric"
     ],
     "fabric-datagen": [
-      "com.unrealdinnerbone.jags.data.JAGSFabricData"
+      "com.unrealdinnerbone.jags.fabric.data.JAGSFabricData"
     ],
     "client": [
       "com.unrealdinnerbone.jags.fabric.client.JAGSClient"
